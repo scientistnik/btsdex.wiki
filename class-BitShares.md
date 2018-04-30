@@ -1,12 +1,12 @@
 # Index
-* [Static methods](https://github.com/scientistnik/btsdex/wiki/_new#static-methods)
+* [Static methods](https://github.com/scientistnik/btsdex/wiki/class-BitShares#static-methods)
   * init()
   * connect()
   * subscribe()
   * generateKeys()
   * ticker()
   * tradeHistory()
-* [Object methods](https://github.com/scientistnik/btsdex/wiki/_new#object-methods)
+* [Object methods](https://github.com/scientistnik/btsdex/wiki/class-BitShares#object-methods)
   * constructor()
   * setFeeAsset()
   * setMemoKey()
@@ -108,4 +108,63 @@ async function start() {
 start()
 ```
 ## Object methods
+### constructor()
+Signature:
+```js
+constructor(accountName, activeKey, feeSymbol = 'bts')
+```
+### setFeeAsset()
+Signature:
+```js
+async setFeeAsset(feeSymbol)
+```
+### setMemoKey()
+Signature:
+```js
+setMemoKey(memoKey)
+```
+### balances()
+Signature:
+```js
+async balances()
+```
+### buy()
+Signature:
+```js
+async buy(buySymbol, baseSymbol, amount, price, fill_or_kill = false, expire = "2020-02-02T02:02:02")
+```
+### sell()
+Signature:
+```js
+async sell(sellSymbol, baseSymbol, amount, price, fill_or_kill = false, expire = "2020-02-02T02:02:02")
+```
+### transfer()
+Signature:
+```js
+async transfer(toName, assetSymbol, amount, memo)
+```
+#### Example
+```js
+const BitShares = require("btsdex");
+
+async function start() {
+  BitShares.init("wss://bitshares.openledger.info/ws");
+  await BitShares.connect();
+
+  let bot = new BitShares("name-account", "yourPrivateActiveKey");
+
+  await bot.transfer("scientistnik","BTS", 10);
+}
+```
+### cancelOrder()
+Signature:
+```js
+async cancelOrder(id)
+```
+### orders()
+Signature:
+```js
+async orders()
+```
+#### Example
 //TO DO
