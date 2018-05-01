@@ -71,7 +71,7 @@ bot.transfer(toName, assetSymbol, amount, memo)
 
 Examples of using:
 ```js
-await bot.buy("OPEN.BTC", "BTS", 0.002, 140,000)
+await bot.buy("OPEN.BTC", "BTS", 0.002, 140000)
 await bot.sell("BTS", "USD", 187, 0.24)
 await bot.transfer("scientistnik", "BTS", 10)
 ```
