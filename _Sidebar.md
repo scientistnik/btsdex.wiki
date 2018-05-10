@@ -1,4 +1,4 @@
-* [Home](https://github.com/scientistnik/btsdex/wiki)
+* [Main](https://github.com/scientistnik/btsdex/wiki)
   * [class Bitshares](https://github.com/scientistnik/btsdex/wiki/class-BitShares)
     * [BitShares.db](https://github.com/scientistnik/btsdex/wiki/BitShares.db)
     * [BitShares.history](https://github.com/scientistnik/btsdex/wiki/BitShares.history)
