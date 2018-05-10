@@ -46,25 +46,44 @@ Signature:
 ```js
 static subscribe(event, callback)
 ```
-Now have only 'connected' event
+Now have events:
+* `connected` - works once after connecting to the blockchain;
+* `block` - it works when a new block is created in the blockchain;
+* `account` - occurs when the specified account is changed (balance change).
+
 #### Example
 ```js
-const BitShares = require('btsdex');
+const BitShares = require("btsdex");
 
-async function startAfterConnect() {
-  // Do something...
-}
+BitShares.init("wss://bitshares.openledger.info/ws");
 
-BitShares.init();
-BitShares.connect();
-BitShares.subscribe('connected', startAfterConnect);
+BitShares.subscribe('connected', startAfterConnected);
+BitShares.subscribe('block', callEachBlock);
+BitShares.subscribe('account', changeAccount, 'trade-bot');
+
+async function startAfterConnected() {/* is called once after connecting to the blockchain */}
+async function callEachBlock(obj) {/* is called with each block created */}
+async function changeAccount(array) {/* is called when you change the 'trade-bot' account */}
 ```
 ### generateKeys()
 Signature:
 ```js
 static generateKeys(name, password, arrKeysName)
 ``` 
-This method need if you know only login and password. And you need active and memo private keys. THis method will be change!
+This method need if you know only login and password. And you need active and memo private keys. This method will be change!
+
+#### Example
+```js
+const BitShares = require("btsdex");
+
+BitShares.init("wss://bitshares.openledger.info/ws");
+
+keys = BitShares.generateKeys('trade-bot', 'password', ['owner','active','memo']);
+console.log(keys); //{ privKeys:{ owner:..., active:..., memo:...}, pubKeys:{ owner:..., active:..., memo:...}}
+
+let acc = new BitShares('trade-bot', keys.privKeys.active.toWif());
+```
+
 ### ticker()
 Signature:
 ```js
@@ -128,15 +147,51 @@ Signature:
 ```js
 async balances()
 ```
+#### Example
+```js
+const BitShares = require('btsdex');
+
+BitShares.init();
+BitShares.subscribe('connected', start);
+
+async function start() {
+  let bot = new BitShares('trade-bot', 'privateActiveKey');
+  console.log(await bot.balances()); // [{ amount: 117669, asset: Asset {id: '1.3.0',...} },{...}]
+}
+```
 ### buy()
 Signature:
 ```js
 async buy(buySymbol, baseSymbol, amount, price, fill_or_kill = false, expire = "2020-02-02T02:02:02")
 ```
+#### Example
+```js
+const BitShares = require('btsdex');
+
+BitShares.init();
+BitShares.subscribe('connected', start);
+
+async function start() {
+  let bot = new BitShares('trade-bot', 'privateActiveKey');
+  await bot.buy('open.btc', 'bts', 0.0043, 31000);
+}
+```
 ### sell()
 Signature:
 ```js
 async sell(sellSymbol, baseSymbol, amount, price, fill_or_kill = false, expire = "2020-02-02T02:02:02")
+```
+#### Example
+```js
+const BitShares = require('btsdex');
+
+BitShares.init();
+BitShares.subscribe('connected', start);
+
+async function start() {
+  let bot = new BitShares('trade-bot', 'privateActiveKey');
+  await bot.sell('open.btc', 'bts', 0.0043, 31000);
+}
 ```
 ### transfer()
 Signature:
@@ -167,4 +222,14 @@ Signature:
 async orders()
 ```
 #### Example
-//TO DO
+```js
+const BitShares = require('btsdex');
+
+BitShares.init();
+BitShares.subscribe('connected', start);
+
+async function start() {
+  let bot = new BitShares('trade-bot', 'privateActiveKey');
+  console.log(await bot.orders()); // [{ id: '1.7.49552602', seller: ..., ... },{...}]
+}
+```
