@@ -1,4 +1,3 @@
-# ButShares.db
 To access the [Database API](http://docs.bitshares.org/api/database.html), you can use the __BitShares.db__ object.
 ## get_objects()
 Signature:
