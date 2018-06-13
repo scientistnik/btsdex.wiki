@@ -6,4 +6,4 @@
     * [BitShares.accounts](https://github.com/scientistnik/btsdex/wiki/BitShares.accounts)
 
 Several examples:
-* Awaiting transaction confirmation 21
+* [Awaiting transaction confirmation 21](https://github.com/scientistnik/btsdex/wiki/Awaiting-transaction-confirmation-21)
