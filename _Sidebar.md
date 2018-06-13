@@ -4,3 +4,6 @@
     * [BitShares.history](https://github.com/scientistnik/btsdex/wiki/BitShares.history)
     * [BitShares.assets](https://github.com/scientistnik/btsdex/wiki/BitShares.assets)
     * [BitShares.accounts](https://github.com/scientistnik/btsdex/wiki/BitShares.accounts)
+
+Several examples:
+* Awaiting transaction confirmation 21
