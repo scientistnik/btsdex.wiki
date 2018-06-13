@@ -8,3 +8,4 @@
 
 **Several examples**
 * [Awaiting transaction confirmation 21](https://github.com/scientistnik/btsdex/wiki/Awaiting-transaction-confirmation-21)
+* [Autoreconnect WebSocket](https://github.com/scientistnik/btsdex/wiki/Auto-reconnect-WebSocket)
