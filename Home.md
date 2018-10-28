@@ -1,3 +1,5 @@
+# New Documentation [here](https://scientistnik.github.io/btsdex/#/)
+
 # Implementation
 
 The main class in the package is `BitShares`. All you need is in it. There are a couple more helper classes, but they are not really designed for use outside of the `BitShares` class. Perhaps at some next version this will change.
